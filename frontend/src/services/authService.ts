@@ -1,18 +1,8 @@
 import { fetchJson } from './http'
-import type { AuthUser } from '../stores/authStore'
+import type { ILoginPayload, ILoginResponse } from '@medeva/shared'
 
-export interface LoginPayload {
-  email: string
-  password: string
-}
-
-export interface LoginResponse {
-  token: string
-  user: AuthUser
-}
-
-export function login(payload: LoginPayload) {
-  return fetchJson<LoginResponse>('/auth/login', {
+export function login(payload: ILoginPayload) {
+  return fetchJson<ILoginResponse>('/auth/login', {
     method: 'POST',
     body: JSON.stringify(payload),
   })

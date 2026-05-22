@@ -1,13 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { IAuthUser } from '@medeva/shared'
 
-export interface AuthUser {
-  id: string
-  namaLengkap: string
-  email: string
-  isAdmin: boolean
-  klinikId: string
-}
+export type AuthUser = IAuthUser
 
 interface AuthState {
   token: string | null
