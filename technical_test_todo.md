@@ -20,18 +20,18 @@ Bangun aplikasi **Room Category Management** dengan:
 
 ### 1 · Setup & Struktur Proyek
 
-- [ ] Init repo — dua folder: `/frontend` (React+Vite) dan `/backend` (Express)
-- [ ] Setup folder struktur frontend: `components/`, `hooks/`, `services/`, `utils/`, `pages/`
-- [ ] Setup folder struktur backend: `routes/`, `controllers/`, `services/`, `middlewares/`
-- [ ] Konfigurasi Vite proxy ke Express (`vite.config.js` → `server.proxy`)
-- [ ] Setup Tailwind CSS di frontend
-- [ ] Buat file `.env` untuk `JWT_SECRET` dan port backend
+- [x] Init repo — dua folder: `/frontend` (React+Vite) dan `/backend` (Express)
+- [x] Setup folder struktur frontend: `components/`, `hooks/`, `services/`, `utils/`, `pages/`
+- [x] Setup folder struktur backend: `routes/`, `controllers/`, `services/`, `middlewares/`
+- [x] Konfigurasi Vite proxy ke Express (`vite.config.js` → `server.proxy`)
+- [x] Setup Tailwind CSS di frontend
+- [x] Buat file `.env` untuk `JWT_SECRET` dan port backend
 
 ---
 
 ### 2 · Database & Seed Data
 
-- [ ] Pilih database: SQLite (paling mudah) / PostgreSQL / JSON mock
+- [ ] Pilih database: SQLite (paling mudah)
 - [ ] Buat schema tabel: `users` (id, username, email, password, role, klinik_id)
 - [ ] Buat schema tabel: `kategori_ruangan` (id, nama, deskripsi, kelas_ruangan_id, dst.)
 - [ ] Buat tabel master: `klinik` dan `kelas_ruangan`
