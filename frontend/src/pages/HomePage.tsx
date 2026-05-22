@@ -3,9 +3,7 @@ import { Link } from "@tanstack/react-router";
 export function HomePage() {
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-3xl flex-col justify-center px-4">
-      <h1 className="text-3xl font-semibold text-gray-900">
-        Room Category Management
-      </h1>
+      <h1 className="text-3xl font-semibold text-gray-900">Medeva</h1>
       <p className="mt-3 text-gray-600">
         Boilerplate routing untuk login dan daftar kategori ruangan.
       </p>

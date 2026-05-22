@@ -64,7 +64,7 @@ export function AppSidebar() {
                             className={cn(
                               "flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted",
                               location.pathname === child.url &&
-                                "bg-muted font-medium",
+                                "bg-muted font-medium text-sky-500",
                             )}
                           >
                             {child.icon && <child.icon className="size-4" />}

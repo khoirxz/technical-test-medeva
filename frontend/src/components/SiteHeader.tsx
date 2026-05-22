@@ -5,12 +5,25 @@ import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 
 import { useAuthStore } from "../stores/authStore";
+import { useKlinik } from "../hooks/useKlinik";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function SiteHeader() {
   const { toggleSidebar } = useSidebar();
 
   const user = useAuthStore((state) => state.user);
   const clearAuth = useAuthStore((state) => state.clearAuth);
+  const isMobile = useIsMobile();
+  const { data: klinik } = useKlinik();
+
+  const userInitials = user?.namaLengkap
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background">
@@ -25,15 +38,17 @@ export function SiteHeader() {
             <SidebarIcon />
           </Button>
           <Link className="font-semibold" to="/">
-            Medeva
+            {klinik?.nama ?? "Nama Rumah Sakit"}
           </Link>
         </div>
-        <Link className="font-semibold" to="/">
-          Medeva
-        </Link>
-        <div className="flex items-center gap-3 text-sm">
+        {isMobile ? null : (
+          <Link className="font-semibold" to="/">
+            Medeva
+          </Link>
+        )}
+        <div className="flex items-center gap-6 text-sm">
           {user ? (
-            <div className="flex items-center gap-3 text-sm">
+            <div className="flex items-center gap-6 text-sm">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -49,17 +64,31 @@ export function SiteHeader() {
                 />
               </svg>
 
-              <span>{user.namaLengkap}</span>
+              {isMobile ? null : (
+                <div className="flex flex-col">
+                  <span className="font-semibold">{user.namaLengkap}</span>
+                  <span>{user.isAdmin ? "Admin" : "User"}</span>
+                </div>
+              )}
             </div>
           ) : null}
           {user ? (
-            <button
-              className="rounded-md border border-gray-300 px-3 py-2"
-              onClick={clearAuth}
-              type="button"
-            >
-              Keluar
-            </button>
+            <Popover>
+              <PopoverTrigger>
+                <Avatar>
+                  <AvatarFallback>{userInitials}</AvatarFallback>
+                </Avatar>
+              </PopoverTrigger>
+              <PopoverContent>
+                <button
+                  className="rounded-md border border-gray-300 px-3 py-2"
+                  onClick={clearAuth}
+                  type="button"
+                >
+                  Keluar
+                </button>
+              </PopoverContent>
+            </Popover>
           ) : (
             <Link to="/login">Login</Link>
           )}
