@@ -1,29 +1,7 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
-import { ProtectedRoute } from './components/ProtectedRoute'
-import { AppLayout } from './layouts/AppLayout'
-import { RootLayout } from './layouts/RootLayout'
-import { HomePage } from './pages/HomePage'
-import { KelasRuanganPage } from './pages/KelasRuanganPage'
+import {  createRoute, createRouter } from '@tanstack/react-router'
 import { LoginPage } from './pages/LoginPage'
-import { RoomsPage } from './pages/RoomsPage'
-
-const rootRoute = createRootRoute({ component: RootLayout })
-
-const appLayoutRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  id: 'app',
-  component: AppLayout,
-})
-
-const indexRoute = createRoute({
-  getParentRoute: () => appLayoutRoute,
-  path: '/',
-  component: () => (
-    <ProtectedRoute>
-      <HomePage />
-    </ProtectedRoute>
-  ),
-})
+import { rootRoute, appLayoutRoute } from './routes/layouts'
+import { generateTanstackRoutes } from './routes/generateRoutes'
 
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -31,28 +9,12 @@ const loginRoute = createRoute({
   component: LoginPage,
 })
 
-const kategoriRuanganRoute = createRoute({
-  getParentRoute: () => appLayoutRoute,
-  path: '/kategori-ruangan',
-  component: () => (
-    <ProtectedRoute>
-      <RoomsPage />
-    </ProtectedRoute>
-  ),
-})
-
-const kelasRuanganRoute = createRoute({
-  getParentRoute: () => appLayoutRoute,
-  path: '/kelas-ruangan',
-  component: () => (
-    <ProtectedRoute>
-      <KelasRuanganPage />
-    </ProtectedRoute>
-  ),
-})
+const generatedRoutes = generateTanstackRoutes();
 
 const routeTree = rootRoute.addChildren([
-  appLayoutRoute.addChildren([indexRoute, kategoriRuanganRoute, kelasRuanganRoute]),
+  appLayoutRoute.addChildren([
+    ...generatedRoutes,  // ← semua route dari config
+  ]),
   loginRoute,
 ])
 

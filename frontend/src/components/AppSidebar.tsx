@@ -14,84 +14,89 @@ import {
 } from "@/components/ui/popover";
 
 import { cn } from "@/lib/utils";
-import { Home, Building, Settings, BedDouble } from "lucide-react";
+import { routeConfig } from "@/routes/routeConfig";
+import type { RouteConfig } from "@/routes/routeConfig";
 
-const navItems = [
-  { label: "Beranda", path: "/", icon: Home },
-] as const;
+function isChildActive(children: RouteConfig[], currentPath: string) {
+  return children.some(
+    (child) => child.url && currentPath === child.url,
+  );
+}
 
 export function AppSidebar() {
   const location = useLocation();
-
-  const isRawatInapActive =
-    location.pathname === "/kategori-ruangan" ||
-    location.pathname === "/kelas-ruangan";
 
   return (
     <Sidebar>
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu className="gap-2 py-15">
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.path}>
-                <CustomSidebarButton
-                  className={
-                    location.pathname === item.path ? "bg-gray-200" : undefined
-                  }
-                >
-                  {location.pathname === item.path && (
-                    <div className="absolute h-full w-1 bg-sky-500 left-0 top-0" />
-                  )}
-                  <Link
-                    to={item.path}
-                    className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2"
-                  >
-                    <item.icon className="w-full h-full size-6!" />
-                    {item.label}
-                  </Link>
-                </CustomSidebarButton>
-              </SidebarMenuItem>
-            ))}
+            {routeConfig.map((item) => {
+              if (item.children) {
+                const parentActive = isChildActive(item.children, location.pathname);
 
-            <SidebarMenuItem>
-              <Popover>
-                <PopoverTrigger>
+                return (
+                  <SidebarMenuItem key={item.name}>
+                    <Popover>
+                      <PopoverTrigger>
+                        <CustomSidebarButton
+                          className={parentActive ? "bg-gray-200" : undefined}
+                        >
+                          {parentActive && (
+                            <div className="absolute h-full w-1 bg-sky-500 left-0 top-0" />
+                          )}
+                          <div className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2">
+                            {item.icon && (
+                              <item.icon className="w-full h-full size-6!" />
+                            )}
+                            {item.name}
+                          </div>
+                        </CustomSidebarButton>
+                      </PopoverTrigger>
+                      <PopoverContent side="right" align="start" className="w-56 p-1">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.url}
+                            to={child.url!}
+                            className={cn(
+                              "flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted",
+                              location.pathname === child.url &&
+                                "bg-muted font-medium",
+                            )}
+                          >
+                            {child.icon && <child.icon className="size-4" />}
+                            {child.name}
+                          </Link>
+                        ))}
+                      </PopoverContent>
+                    </Popover>
+                  </SidebarMenuItem>
+                );
+              }
+
+              return (
+                <SidebarMenuItem key={item.url}>
                   <CustomSidebarButton
-                    className={isRawatInapActive ? "bg-gray-200" : undefined}
+                    className={
+                      location.pathname === item.url
+                        ? "bg-gray-200"
+                        : undefined
+                    }
                   >
-                    {isRawatInapActive && (
+                    {location.pathname === item.url && (
                       <div className="absolute h-full w-1 bg-sky-500 left-0 top-0" />
                     )}
-                    <div className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2">
-                      <Building className="w-full h-full size-6!" />
-                      Rawat Inap
-                    </div>
+                    <Link
+                      to={item.url!}
+                      className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2"
+                    >
+                      {item.icon && <item.icon className="w-full h-full size-6!" />}
+                      {item.name}
+                    </Link>
                   </CustomSidebarButton>
-                </PopoverTrigger>
-                <PopoverContent side="right" align="start" className="w-56 p-1">
-                  <Link
-                    to="/kategori-ruangan"
-                    className={cn(
-                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted",
-                      location.pathname === "/kategori-ruangan" && "bg-muted font-medium",
-                    )}
-                  >
-                    <BedDouble className="size-4" />
-                    Pengaturan Ruangan
-                  </Link>
-                  <Link
-                    to="/kelas-ruangan"
-                    className={cn(
-                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted",
-                      location.pathname === "/kelas-ruangan" && "bg-muted font-medium",
-                    )}
-                  >
-                    <Settings className="size-4" />
-                    Pengaturan Kelas
-                  </Link>
-                </PopoverContent>
-              </Popover>
-            </SidebarMenuItem>
+                </SidebarMenuItem>
+              );
+            })}
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
@@ -116,5 +121,3 @@ const CustomSidebarButton = ({
     </SidebarMenuButton>
   );
 };
-
-// helper to use cn from sidebar module

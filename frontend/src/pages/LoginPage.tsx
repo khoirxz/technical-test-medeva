@@ -28,7 +28,7 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<LoginFormErrors>({});
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
 
     try {
@@ -55,13 +55,12 @@ export function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-[70vh] w-full max-w-md flex-col justify-center px-4">
-      <div className="max-w-xs">
-        <h1 className="text-2xl font-semibold text-gray-900">Login</h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Selamat datang di Medeva! Silahkan login untuk melanjutkan
-        </p>
-
+      <div>
+        <img className="w-50" src="/logo.jpg" alt="Logo Medeva" />
         <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+          <p className="text-sm text-gray-600">
+            Selamat datang di Medeva! Silahkan login untuk melanjutkan
+          </p>
           <div className="flex flex-col gap-1">
             <label className="block text-sm text-gray-700 font-semibold">
               Klinik ID <span className="text-red-500">*</span>
