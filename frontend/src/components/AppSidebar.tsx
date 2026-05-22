@@ -18,9 +18,7 @@ import { routeConfig } from "@/routes/routeConfig";
 import type { RouteConfig } from "@/routes/routeConfig";
 
 function isChildActive(children: RouteConfig[], currentPath: string) {
-  return children.some(
-    (child) => child.url && currentPath === child.url,
-  );
+  return children.some((child) => child.url && currentPath === child.url);
 }
 
 export function AppSidebar() {
@@ -33,27 +31,32 @@ export function AppSidebar() {
           <SidebarMenu className="gap-2 py-15">
             {routeConfig.map((item) => {
               if (item.children) {
-                const parentActive = isChildActive(item.children, location.pathname);
+                const parentActive = isChildActive(
+                  item.children,
+                  location.pathname,
+                );
 
                 return (
                   <SidebarMenuItem key={item.name}>
                     <Popover>
-                      <PopoverTrigger>
-                        <CustomSidebarButton
-                          className={parentActive ? "bg-gray-200" : undefined}
-                        >
-                          {parentActive && (
-                            <div className="absolute h-full w-1 bg-sky-500 left-0 top-0" />
+                      <PopoverTrigger
+                        className={`text-sky-500 h-full w-full px-0 py-2 rounded-none relative flex flex-col justify-center ${cn(parentActive ? "bg-gray-200" : undefined)}`}
+                      >
+                        {parentActive && (
+                          <div className="absolute h-full w-1 bg-sky-500 left-0 top-0" />
+                        )}
+                        <div className="flex items-center gap-2 flex-col w-full justify-center p-2">
+                          {item.icon && (
+                            <item.icon className="w-full h-full size-6!" />
                           )}
-                          <div className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2">
-                            {item.icon && (
-                              <item.icon className="w-full h-full size-6!" />
-                            )}
-                            {item.name}
-                          </div>
-                        </CustomSidebarButton>
+                          {item.name}
+                        </div>
                       </PopoverTrigger>
-                      <PopoverContent side="right" align="start" className="w-56 p-1">
+                      <PopoverContent
+                        side="right"
+                        align="start"
+                        className="w-56 p-1"
+                      >
                         {item.children.map((child) => (
                           <Link
                             key={child.url}
@@ -78,9 +81,7 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.url}>
                   <CustomSidebarButton
                     className={
-                      location.pathname === item.url
-                        ? "bg-gray-200"
-                        : undefined
+                      location.pathname === item.url ? "bg-gray-200" : undefined
                     }
                   >
                     {location.pathname === item.url && (
@@ -88,9 +89,11 @@ export function AppSidebar() {
                     )}
                     <Link
                       to={item.url!}
-                      className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2"
+                      className="flex items-center gap-2 flex-col justify-center p-2 w-full"
                     >
-                      {item.icon && <item.icon className="w-full h-full size-6!" />}
+                      {item.icon && (
+                        <item.icon className="w-full h-full size-6!" />
+                      )}
                       {item.name}
                     </Link>
                   </CustomSidebarButton>
@@ -112,12 +115,12 @@ const CustomSidebarButton = ({
   return (
     <SidebarMenuButton
       className={cn(
-        "text-sky-500 h-full w-full rounded-none relative border-sky-500 border-2",
+        "text-sky-500 h-full w-full rounded-none relative px-0! py-2! flex flex-col justify-center",
         className,
       )}
       {...props}
     >
-      {children}
+      <div>{children}</div>
     </SidebarMenuButton>
   );
 };

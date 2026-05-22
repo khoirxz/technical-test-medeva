@@ -23,7 +23,7 @@ export const routeConfig: RouteConfig[] = [
     isProtected: true,
   },
   {
-    name: 'Manajemen Ruangan',
+    name: 'Rawat Inap',
     icon: Building,
     children: [
       {
