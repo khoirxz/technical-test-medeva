@@ -17,6 +17,10 @@ export function getKategoriRuangan(params: IKategoriRuanganListParams) {
     searchParams.set('search', params.search.trim())
   }
 
+  if (params.status && params.status !== 'all') {
+    searchParams.set('status', params.status)
+  }
+
   return fetchJson<IKategoriRuanganListResponse>(`/kategori-ruangan?${searchParams.toString()}`)
 }
 

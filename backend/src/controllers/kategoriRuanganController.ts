@@ -31,6 +31,7 @@ function getParamId(req: Request): string {
 const createKategoriRuanganSchema = yup.object({
   kelasRuanganId: yup.string().required("Kelas ruangan wajib diisi"),
   namaRuangan: yup.string().required("Nama ruangan wajib diisi"),
+  jumlahKamar: yup.number().integer().min(0).default(0),
   hargaRuangan: yup.string().required("Harga ruangan wajib diisi"),
   jenisKelamin: yup.string().nullable().default(null),
   usia: yup.string().nullable().default(null),
@@ -42,6 +43,7 @@ const createKategoriRuanganSchema = yup.object({
 const updateKategoriRuanganSchema = yup.object({
   kelasRuanganId: yup.string().optional(),
   namaRuangan: yup.string().optional(),
+  jumlahKamar: yup.number().integer().min(0).optional(),
   hargaRuangan: yup.string().optional(),
   jenisKelamin: yup.string().nullable().optional(),
   usia: yup.string().nullable().optional(),
@@ -75,10 +77,19 @@ export const getKategoriRuangan = async (
         ],
       }
     : {};
+
+  const status = typeof req.query.status === "string" ? req.query.status : "all";
+  const statusFilter =
+    status === "active"
+      ? { isActive: true }
+      : status === "inactive"
+        ? { isActive: false }
+        : {};
+
   const where = {
     klinikId: req.user.klinikId,
-    isActive: true,
     ...searchFilter,
+    ...statusFilter,
   };
   const [total, data] = await Promise.all([
     prisma.kategoriRuangan.count({ where }),
@@ -139,12 +150,14 @@ export const getKategoriRuanganById = async (
   const item: IKategoriRuanganListItem = {
     id: kategoriRuangan.id,
     namaRuangan: kategoriRuangan.namaRuangan,
+    jumlahKamar: kategoriRuangan.jumlahKamar,
     hargaRuangan: kategoriRuangan.hargaRuangan,
     jenisKelamin: kategoriRuangan.jenisKelamin,
     usia: kategoriRuangan.usia,
     penyakit: kategoriRuangan.penyakit,
     fasilitasRuangan: kategoriRuangan.fasilitasRuangan,
     isActive: kategoriRuangan.isActive,
+    kelasRuanganId: kategoriRuangan.kelasRuanganId,
     kelasRuangan: { namaKelas: kategoriRuangan.kelasRuangan.namaKelas },
   };
 
@@ -183,6 +196,7 @@ export const createKategoriRuangan = async (
       klinikId: req.user.klinikId,
       kelasRuanganId: payload.kelasRuanganId,
       namaRuangan: payload.namaRuangan,
+      jumlahKamar: payload.jumlahKamar,
       hargaRuangan: payload.hargaRuangan,
       jenisKelamin: payload.jenisKelamin ?? null,
       usia: payload.usia ?? null,
@@ -200,12 +214,14 @@ export const createKategoriRuangan = async (
   const item: IKategoriRuanganListItem = {
     id: kategoriRuangan.id,
     namaRuangan: kategoriRuangan.namaRuangan,
+    jumlahKamar: kategoriRuangan.jumlahKamar,
     hargaRuangan: kategoriRuangan.hargaRuangan,
     jenisKelamin: kategoriRuangan.jenisKelamin,
     usia: kategoriRuangan.usia,
     penyakit: kategoriRuangan.penyakit,
     fasilitasRuangan: kategoriRuangan.fasilitasRuangan,
     isActive: kategoriRuangan.isActive,
+    kelasRuanganId: kategoriRuangan.kelasRuanganId,
     kelasRuangan: { namaKelas: kategoriRuangan.kelasRuangan.namaKelas },
   };
 
@@ -258,6 +274,7 @@ export const updateKategoriRuangan = async (
   const updateData: Record<string, unknown> = {};
   if (payload.kelasRuanganId !== undefined) updateData.kelasRuanganId = payload.kelasRuanganId;
   if (payload.namaRuangan !== undefined) updateData.namaRuangan = payload.namaRuangan;
+  if (payload.jumlahKamar !== undefined) updateData.jumlahKamar = payload.jumlahKamar;
   if (payload.hargaRuangan !== undefined) updateData.hargaRuangan = payload.hargaRuangan;
   if (payload.jenisKelamin !== undefined) updateData.jenisKelamin = payload.jenisKelamin;
   if (payload.usia !== undefined) updateData.usia = payload.usia;
@@ -278,12 +295,14 @@ export const updateKategoriRuangan = async (
   const item: IKategoriRuanganListItem = {
     id: kategoriRuangan.id,
     namaRuangan: kategoriRuangan.namaRuangan,
+    jumlahKamar: kategoriRuangan.jumlahKamar,
     hargaRuangan: kategoriRuangan.hargaRuangan,
     jenisKelamin: kategoriRuangan.jenisKelamin,
     usia: kategoriRuangan.usia,
     penyakit: kategoriRuangan.penyakit,
     fasilitasRuangan: kategoriRuangan.fasilitasRuangan,
     isActive: kategoriRuangan.isActive,
+    kelasRuanganId: kategoriRuangan.kelasRuanganId,
     kelasRuangan: { namaKelas: kategoriRuangan.kelasRuangan.namaKelas },
   };
 

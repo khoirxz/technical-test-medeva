@@ -1,19 +1,52 @@
-import { useState, type SubmitEvent } from "react";
+import { useState } from "react";
+import * as yup from "yup";
 import { useLogin } from "../hooks/useLogin";
+
+const loginSchema = yup.object({
+  klinikId: yup.string().required("Klinik ID wajib diisi"),
+  email: yup
+    .string()
+    .email("Format email tidak valid")
+    .required("Email wajib diisi"),
+  password: yup
+    .string()
+    .min(6, "Password minimal 6 karakter")
+    .required("Password wajib diisi"),
+});
+
+type LoginFormErrors = {
+  klinikId?: string;
+  email?: string;
+  password?: string;
+};
 
 export function LoginPage() {
   const { login, isPending, isError, error } = useLogin();
   const [showPassword, setShowPassword] = useState(false);
+  const [klinikId, setKlinikId] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState<LoginFormErrors>({});
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
-    const klinikId = String(formData.get("klinikId") ?? "");
-    const email = String(formData.get("email") ?? "");
-    const password = String(formData.get("password") ?? "");
-
-    login({ klinikId, email, password });
+    try {
+      loginSchema.validateSync({ klinikId, email, password }, { abortEarly: false });
+      setErrors({});
+      login({ klinikId, email, password });
+    } catch (validationError) {
+      if (validationError instanceof yup.ValidationError) {
+        const fieldErrors: LoginFormErrors = {};
+        for (const err of validationError.inner) {
+          const field = err.path as keyof LoginFormErrors;
+          if (field && !fieldErrors[field]) {
+            fieldErrors[field] = err.message;
+          }
+        }
+        setErrors(fieldErrors);
+      }
+    }
   }
 
   const toggleShowPassword = () => {
@@ -29,40 +62,62 @@ export function LoginPage() {
         </p>
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-          <label className="block text-sm text-gray-700 font-semibold">
-            Klinik ID <span className="text-red-500">*</span>
+          <div className="flex flex-col gap-1">
+            <label className="block text-sm text-gray-700 font-semibold">
+              Klinik ID <span className="text-red-500">*</span>
+            </label>
             <input
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-              name="klinikId"
+              className={`rounded-md border px-3 py-2 ${errors.klinikId ? "border-red-500" : "border-gray-300"}`}
               type="text"
-              required
+              value={klinikId}
+              onChange={(e) => {
+                setKlinikId(e.target.value);
+                if (errors.klinikId) {
+                  setErrors((prev) => ({ ...prev, klinikId: undefined }));
+                }
+              }}
             />
-          </label>
+            {errors.klinikId ? (
+              <span className="text-xs text-red-600">{errors.klinikId}</span>
+            ) : null}
+          </div>
 
-          <label className="block text-sm text-gray-700 font-semibold">
-            Email <span className="text-red-500">*</span>
+          <div className="flex flex-col gap-1">
+            <label className="block text-sm text-gray-700 font-semibold">
+              Email <span className="text-red-500">*</span>
+            </label>
             <input
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-              name="email"
+              className={`rounded-md border px-3 py-2 ${errors.email ? "border-red-500" : "border-gray-300"}`}
               type="email"
-              required
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) {
+                  setErrors((prev) => ({ ...prev, email: undefined }));
+                }
+              }}
             />
-          </label>
+            {errors.email ? (
+              <span className="text-xs text-red-600">{errors.email}</span>
+            ) : null}
+          </div>
 
-          <label htmlFor="Password" className="block text-sm ">
-            <span className="text-sm text-gray-700 font-semibold">
-              {" "}
-              Password <span className="text-red-500">*</span>{" "}
-            </span>
-
+          <div className="flex flex-col gap-1">
+            <label className="block text-sm text-gray-700 font-semibold">
+              Password <span className="text-red-500">*</span>
+            </label>
             <div className="relative">
               <input
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2"
-                name="password"
+                className={`w-full rounded-md border px-3 py-2 ${errors.password ? "border-red-500" : "border-gray-300"}`}
                 type={showPassword ? "text" : "password"}
-                required
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (errors.password) {
+                    setErrors((prev) => ({ ...prev, password: undefined }));
+                  }
+                }}
               />
-
               <span className="absolute inset-y-0 right-2 grid w-8 place-content-center">
                 <button
                   type="button"
@@ -109,7 +164,10 @@ export function LoginPage() {
                 </button>
               </span>
             </div>
-          </label>
+            {errors.password ? (
+              <span className="text-xs text-red-600">{errors.password}</span>
+            ) : null}
+          </div>
 
           <div className="space-y-4">
             <span className="text-sm text-gray-600 hover:underline cursor-pointer block">

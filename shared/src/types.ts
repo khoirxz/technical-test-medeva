@@ -37,6 +37,7 @@ export interface IKategoriRuangan {
   usia: string | null;
   penyakit: string | null;
   namaRuangan: string;
+  jumlahKamar: number;
   hargaRuangan: string;
   fasilitasRuangan: string | null;
   isActive: boolean;
@@ -91,12 +92,14 @@ export interface IPaginatedResponse<T> {
 export interface IKategoriRuanganListItem {
   id: string;
   namaRuangan: string;
+  jumlahKamar: number;
   hargaRuangan: string;
   jenisKelamin: string | null;
   usia: string | null;
   penyakit: string | null;
   fasilitasRuangan: string | null;
   isActive: boolean;
+  kelasRuanganId: string;
   kelasRuangan: {
     namaKelas: string;
   };
@@ -104,13 +107,14 @@ export interface IKategoriRuanganListItem {
 
 export type IKategoriRuanganListParams = Required<
   Pick<IPaginationQuery, "page" | "perPage" | "search">
->;
+> & { status?: "all" | "active" | "inactive" };
 
 export type IKategoriRuanganListResponse = IPaginatedResponse<IKategoriRuanganListItem>;
 
 export interface IKategoriRuanganCreatePayload {
   kelasRuanganId: string;
   namaRuangan: string;
+  jumlahKamar: number;
   hargaRuangan: string;
   jenisKelamin?: string | null;
   usia?: string | null;
@@ -122,6 +126,7 @@ export interface IKategoriRuanganCreatePayload {
 export interface IKategoriRuanganUpdatePayload {
   kelasRuanganId?: string;
   namaRuangan?: string;
+  jumlahKamar?: number;
   hargaRuangan?: string;
   jenisKelamin?: string | null;
   usia?: string | null;

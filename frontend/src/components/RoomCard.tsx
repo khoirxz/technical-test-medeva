@@ -5,9 +5,10 @@ interface RoomCardProps {
   room: IKategoriRuanganListItem;
   canManage: boolean;
   number: number;
+  onManage?: (id: string) => void;
 }
 
-export function RoomCard({ room, canManage, number }: RoomCardProps) {
+export function RoomCard({ room, canManage, number, onManage }: RoomCardProps) {
   return (
     <article className="grid grid-cols-[50px_1fr_60px] border-t border-gray-300">
       <div className="text-sm text-gray-600 flex items-center justify-center border-r border-gray-300 h-full">
@@ -44,6 +45,7 @@ export function RoomCard({ room, canManage, number }: RoomCardProps) {
           <button
             className="rounded-full border border-gray-300 p-3 text-sm text-gray-700 shadow bg-sky-500"
             type="button"
+            onClick={() => onManage?.(room.id)}
           >
             <ArrowRight className="size-4 text-white" />
           </button>

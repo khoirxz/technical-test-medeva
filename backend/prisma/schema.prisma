@@ -58,6 +58,7 @@ model KategoriRuangan {
   usia            String?    
   penyakit        String?    
   namaRuangan     String      @map("nama_ruangan")
+  jumlahKamar     Int         @default(0) @map("jumlah_kamar")
   hargaRuangan    String      @map("harga_ruangan")
   fasilitasRuangan String?    @map("fasilitas_ruangan")
   isActive        Boolean     @default(true) @map("is_active")
