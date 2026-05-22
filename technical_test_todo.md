@@ -42,14 +42,14 @@ Bangun aplikasi **Room Category Management** dengan:
 
 ### 3 · Backend Express — Auth & RBAC
 
-- [ ] `POST /auth/login` → validasi kredensial, return JWT access token
-- [ ] Middleware `verifyToken`: decode JWT, attach user ke `req`
+- [x] `POST /auth/login` → validasi kredensial, return JWT access token
+- [x] Middleware `verifyToken`: decode JWT, attach user ke `req`
 - [ ] Middleware `checkRole(role)`: tolak jika role tidak cocok
-- [ ] `GET /kategori-ruangan` → bisa diakses admin & user (dengan pagination + search)
+- [x] `GET /kategori-ruangan` → bisa diakses admin & user (dengan pagination + search)
 - [ ] `GET /kategori-ruangan/:id` → hanya user & admin
 - [ ] `POST /kategori-ruangan` → hanya admin
 - [ ] `PUT /kategori-ruangan/:id` → hanya admin
-- [ ] Global error handling middleware di Express
+- [x] Global error handling middleware di Express
 
 ---
 
