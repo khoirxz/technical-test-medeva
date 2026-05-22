@@ -1,5 +1,6 @@
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { AppLayout } from './layouts/AppLayout'
 import { RootLayout } from './layouts/RootLayout'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
@@ -7,10 +8,20 @@ import { RoomsPage } from './pages/RoomsPage'
 
 const rootRoute = createRootRoute({ component: RootLayout })
 
-const indexRoute = createRoute({
+const appLayoutRoute = createRoute({
   getParentRoute: () => rootRoute,
+  id: 'app',
+  component: AppLayout,
+})
+
+const indexRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
   path: '/',
-  component: HomePage,
+  component: () => (
+    <ProtectedRoute>
+      <HomePage />
+    </ProtectedRoute>
+  ),
 })
 
 const loginRoute = createRoute({
@@ -19,9 +30,9 @@ const loginRoute = createRoute({
   component: LoginPage,
 })
 
-const roomsRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/kategori-ruangan',
+const rawatInapRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/rawat-inap',
   component: () => (
     <ProtectedRoute>
       <RoomsPage />
@@ -29,7 +40,10 @@ const roomsRoute = createRoute({
   ),
 })
 
-const routeTree = rootRoute.addChildren([indexRoute, loginRoute, roomsRoute])
+const routeTree = rootRoute.addChildren([
+  appLayoutRoute.addChildren([indexRoute, rawatInapRoute]),
+  loginRoute,
+])
 
 export const router = createRouter({ routeTree })
 

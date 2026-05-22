@@ -1,21 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
 import { useState, type SubmitEvent } from "react";
-import { login } from "../services/authService";
-import { useAuthStore } from "../stores/authStore";
+import { useLogin } from "../hooks/useLogin";
 
 export function LoginPage() {
-  const navigate = useNavigate();
-  const setAuth = useAuthStore((state) => state.setAuth);
+  const { login, isPending, isError, error } = useLogin();
   const [showPassword, setShowPassword] = useState(false);
-
-  const loginMutation = useMutation({
-    mutationFn: login,
-    onSuccess: (response) => {
-      setAuth(response.token, response.user);
-      void navigate({ to: "/kategori-ruangan" });
-    },
-  });
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,7 +13,7 @@ export function LoginPage() {
     const email = String(formData.get("email") ?? "");
     const password = String(formData.get("password") ?? "");
 
-    loginMutation.mutate({ klinikId, email, password });
+    login({ klinikId, email, password });
   }
 
   const toggleShowPassword = () => {
@@ -128,18 +116,18 @@ export function LoginPage() {
               Lupa Password?
             </span>
 
-            {loginMutation.isError ? (
+            {isError && error ? (
               <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-                {loginMutation.error.message}
+                {error.message}
               </p>
             ) : null}
 
             <button
               className="w-full rounded-md bg-sky-500 shadow-lg px-4 py-4 text-sm font-bold text-white disabled:opacity-60"
-              disabled={loginMutation.isPending}
+              disabled={isPending}
               type="submit"
             >
-              {loginMutation.isPending ? "Memproses..." : "Masuk"}
+              {isPending ? "Memproses..." : "Masuk"}
             </button>
 
             <span className="text-sm text-gray-600 hover:underline cursor-pointer flex gap-1 items-center justify-end">
