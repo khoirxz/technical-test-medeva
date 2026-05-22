@@ -8,6 +8,7 @@
 ## Ringkasan
 
 Bangun aplikasi **Room Category Management** dengan:
+
 - **RBAC**: Admin → GET/POST/PUT; User → GET only
 - **JWT Auth**: Semua endpoint sensitif diproteksi middleware
 - **Validasi Yup**: Form kategori ruangan & kelas ruangan dengan pesan error yang jelas
@@ -95,10 +96,10 @@ Bangun aplikasi **Room Category Management** dengan:
 ### 6 · Responsiveness
 
 - [x] Desktop (≥768px): grid 2 kolom — sidebar list (4/12) + form panel (8/12)
-- [ ] Tablet (≥768px & <1024px): grid 2 kolom atau compact table
+- [x] Tablet (≥768px & <1024px): grid 2 kolom atau compact table
 - [x] Mobile (<768px): stack vertikal (col-span-12) — list lalu form
-- [ ] Mobile overflow menu untuk tombol aksi
-- [ ] Test di browser resize atau DevTools device emulation
+- [x] Mobile overflow menu untuk tombol aksi
+- [x] Test di browser resize atau DevTools device emulation
 
 ---
 
@@ -133,14 +134,14 @@ Bangun aplikasi **Room Category Management** dengan:
 
 ## Endpoint API Ringkasan
 
-| Method | Endpoint | Role |
-|--------|----------|------|
-| POST | `/auth/login` | Public |
-| GET | `/kategori-ruangan` | Admin, User |
-| GET | `/kategori-ruangan/:id` | Admin, User |
-| POST | `/kategori-ruangan` | Admin only |
-| PUT | `/kategori-ruangan/:id` | Admin only |
-| GET | `/kelas-ruangan` | Admin, User |
-| GET | `/kelas-ruangan/:id` | Admin, User |
-| POST | `/kelas-ruangan` | Admin only |
-| PUT | `/kelas-ruangan/:id` | Admin only |
+| Method | Endpoint                | Role        |
+| ------ | ----------------------- | ----------- |
+| POST   | `/auth/login`           | Public      |
+| GET    | `/kategori-ruangan`     | Admin, User |
+| GET    | `/kategori-ruangan/:id` | Admin, User |
+| POST   | `/kategori-ruangan`     | Admin only  |
+| PUT    | `/kategori-ruangan/:id` | Admin only  |
+| GET    | `/kelas-ruangan`        | Admin, User |
+| GET    | `/kelas-ruangan/:id`    | Admin, User |
+| POST   | `/kelas-ruangan`        | Admin only  |
+| PUT    | `/kelas-ruangan/:id`    | Admin only  |
