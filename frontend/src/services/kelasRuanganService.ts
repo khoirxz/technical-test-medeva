@@ -17,6 +17,10 @@ export function getKelasRuanganList(params: IKelasRuanganListParams) {
     searchParams.set('search', params.search.trim())
   }
 
+  if (params.status && params.status !== 'all') {
+    searchParams.set('status', params.status)
+  }
+
   return fetchJson<IKelasRuanganListResponse>(`/kelas-ruangan?${searchParams.toString()}`)
 }
 

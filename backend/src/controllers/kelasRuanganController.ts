@@ -54,9 +54,18 @@ export const getKelasRuanganList = async (
     ? { namaKelas: { contains: search } }
     : {};
 
+  const status = typeof req.query.status === "string" ? req.query.status : "all";
+  const statusFilter =
+    status === "active"
+      ? { isActive: true }
+      : status === "inactive"
+        ? { isActive: false }
+        : {};
+
   const where = {
     klinikId: req.user.klinikId,
     ...searchFilter,
+    ...statusFilter,
   };
 
   const [total, data] = await Promise.all([

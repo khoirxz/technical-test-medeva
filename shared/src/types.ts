@@ -138,7 +138,7 @@ export interface IKelasRuanganListItem {
 
 export type IKelasRuanganListParams = Required<
   Pick<IPaginationQuery, "page" | "perPage" | "search">
->;
+> & { status?: "all" | "active" | "inactive" };
 
 export type IKelasRuanganListResponse = IPaginatedResponse<IKelasRuanganListItem>;
 
