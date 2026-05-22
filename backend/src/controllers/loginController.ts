@@ -2,44 +2,34 @@ import { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import * as yup from "yup";
+import type { IApiErrorResponse, ILoginPayload, ILoginResponse } from "@medeva/shared";
 import prisma from "../database/prisma";
 
 const loginBodySchema = yup.object({
+  klinikId: yup.string().required("Klinik ID wajib diisi"),
   email: yup.string().email("Format email tidak valid").required("Email wajib diisi"),
   password: yup.string().required("Password wajib diisi"),
 });
 
-interface LoginResponse {
-  token: string;
-  user: {
-    id: string;
-    namaLengkap: string;
-    email: string;
-    isAdmin: boolean;
-    klinikId: string;
-  };
-}
-
-interface ErrorResponse {
-  message: string;
-}
-
 export const login = async (
   req: Request,
-  res: Response<LoginResponse | ErrorResponse>,
+  res: Response<ILoginResponse | IApiErrorResponse>,
 ) => {
-  const loginBody = await loginBodySchema.validate(req.body, {
+  const loginBody: ILoginPayload = await loginBodySchema.validate(req.body, {
     abortEarly: false,
     stripUnknown: true,
   });
 
-  const user = await prisma.user.findUnique({
-    where: { email: loginBody.email },
+  const user = await prisma.user.findFirst({
+    where: {
+      klinikId: loginBody.klinikId,
+      email: loginBody.email,
+    },
   });
 
   if (!user) {
     res.status(401).json({
-      message: "Email atau password salah",
+      message: "Klinik ID, email, atau password salah",
     });
     return;
   }
@@ -48,7 +38,7 @@ export const login = async (
 
   if (!passwordCocok) {
     res.status(401).json({
-      message: "Email atau password salah",
+      message: "Klinik ID, email, atau password salah",
     });
     return;
   }
@@ -65,6 +55,7 @@ export const login = async (
   const token = jwt.sign(
     {
       userId: user.id,
+      klinikId: user.klinikId,
       namaLengkap: user.namaLengkap,
       isAdmin: user.isAdmin,
     },
