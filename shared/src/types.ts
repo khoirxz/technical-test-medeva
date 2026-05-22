@@ -1,35 +1,53 @@
 export type UserRole = "admin" | "user";
 
 export interface IUser {
-  id: number;
-  username: string;
+  id: string;
+  klinikId: string;
+  namaLengkap: string;
   email: string;
-  password: string;
-  role: UserRole;
-  klinik_id: number;
-}
-
-export interface IKategoriRuangan {
-  id: number;
-  nama: string;
-  deskripsi: string | null;
-  kelas_ruangan_id: number;
+  passwordHash: string;
+  isAdmin: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface IKlinik {
-  id: number;
+  id: string;
   nama: string;
+  alamat: string | null;
+  kodeAuth: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface IKelasRuangan {
-  id: number;
-  nama: string;
+  id: string;
+  klinikId: string;
+  namaKelas: string;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IKategoriRuangan {
+  id: string;
+  klinikId: string;
+  kelasRuanganId: string;
+  jenisKelamin: string | null;
+  usia: string | null;
+  penyakit: string | null;
+  namaRuangan: string;
+  hargaRuangan: string;
+  fasilitasRuangan: string | null;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface IJwtPayload {
-  userId: number;
-  username: string;
-  role: UserRole;
+  userId: string;
+  namaLengkap: string;
+  isAdmin: boolean;
 }
 
 export interface IPaginationQuery {

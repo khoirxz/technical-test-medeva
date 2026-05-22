@@ -5,18 +5,18 @@ import * as yup from "yup";
 import prisma from "../database/prisma";
 
 const loginBodySchema = yup.object({
-  usernameOrEmail: yup.string().required("Username atau email wajib diisi"),
+  email: yup.string().email("Format email tidak valid").required("Email wajib diisi"),
   password: yup.string().required("Password wajib diisi"),
 });
 
 interface LoginResponse {
   token: string;
   user: {
-    id: number;
-    username: string;
+    id: string;
+    namaLengkap: string;
     email: string;
-    role: string;
-    klinik_id: number;
+    isAdmin: boolean;
+    klinikId: string;
   };
 }
 
@@ -33,27 +33,22 @@ export const login = async (
     stripUnknown: true,
   });
 
-  const user = await prisma.user.findFirst({
-    where: {
-      OR: [
-        { username: loginBody.usernameOrEmail },
-        { email: loginBody.usernameOrEmail },
-      ],
-    },
+  const user = await prisma.user.findUnique({
+    where: { email: loginBody.email },
   });
 
   if (!user) {
     res.status(401).json({
-      message: "Username/email atau password salah",
+      message: "Email atau password salah",
     });
     return;
   }
 
-  const passwordCocok = await bcrypt.compare(loginBody.password, user.password);
+  const passwordCocok = await bcrypt.compare(loginBody.password, user.passwordHash);
 
   if (!passwordCocok) {
     res.status(401).json({
-      message: "Username/email atau password salah",
+      message: "Email atau password salah",
     });
     return;
   }
@@ -70,8 +65,8 @@ export const login = async (
   const token = jwt.sign(
     {
       userId: user.id,
-      username: user.username,
-      role: user.role,
+      namaLengkap: user.namaLengkap,
+      isAdmin: user.isAdmin,
     },
     jwtSecret,
     {
@@ -83,10 +78,10 @@ export const login = async (
     token,
     user: {
       id: user.id,
-      username: user.username,
+      namaLengkap: user.namaLengkap,
       email: user.email,
-      role: user.role,
-      klinik_id: user.klinikId,
+      isAdmin: user.isAdmin,
+      klinikId: user.klinikId,
     },
   });
 };

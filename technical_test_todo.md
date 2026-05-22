@@ -55,13 +55,13 @@ Bangun aplikasi **Room Category Management** dengan:
 
 ### 4 · Frontend React — Halaman & Komponen
 
-- [ ] Halaman Login: form username/email + password, simpan JWT ke localStorage
-- [ ] Protected Route: redirect ke login jika tidak ada token
-- [ ] Halaman Daftar Ruangan: grid 3 kolom (desktop), 2 kolom (tablet), list (mobile)
-- [ ] Komponen RoomCard: tampilkan info ruangan
-- [ ] Pagination sederhana: `page` & `perPage`, tombol prev/next
-- [ ] Search bar: filter nama ruangan (debounce opsional)
-- [ ] Tombol Tambah Ruangan (hanya muncul untuk admin)
+- [x] Halaman Login: form username/email + password, simpan JWT ke localStorage
+- [x] Protected Route: redirect ke login jika tidak ada token
+- [x] Halaman Daftar Ruangan: grid 3 kolom (desktop), 2 kolom (tablet), list (mobile)
+- [x] Komponen RoomCard: tampilkan info ruangan
+- [x] Pagination sederhana: `page` & `perPage`, tombol prev/next
+- [x] Search bar: filter nama ruangan (debounce opsional)
+- [x] Tombol Tambah Ruangan (hanya muncul untuk admin)
 - [ ] Modal/form Tambah Ruangan (admin only)
 - [ ] Modal/form Edit Ruangan inline atau modal (admin only)
 - [ ] Sembunyikan tombol aksi dengan overflow menu di mobile

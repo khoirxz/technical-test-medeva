@@ -6,31 +6,66 @@ datasource db {
   provider = "sqlite"
 }
 
-model User {
-  id        Int      @id @default(autoincrement())
-  username  String   @unique
-  email     String   @unique
-  password  String
-  role      UserRole
-  klinikId  Int      @map("klinik_id")
-  klinik    Klinik   @relation(fields: [klinikId], references: [id])
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  @@map("users")
-}
-
 model Klinik {
-  id        Int      @id @default(autoincrement())
-  nama      String
-  users     User[]
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id          String          @id @default(uuid())
+  nama        String         
+  alamat      String?        
+  kodeAuth    String          @map("kode_auth")
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  users       User[]
+  kelasRuangan KelasRuangan[]
+  kategoriRuangan KategoriRuangan[]
 
   @@map("klinik")
 }
 
-enum UserRole {
-  admin
-  user
+model User {
+  id            String      @id @default(uuid())
+  klinikId      String      @map("id_klinik")
+  namaLengkap   String      @map("nama_lengkap")
+  email         String      @unique
+  passwordHash  String      @map("password_hash")
+  isAdmin       Boolean     @map("is_admin")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  klinik        Klinik      @relation(fields: [klinikId], references: [id])
+
+  @@map("users")
+}
+
+model KelasRuangan {
+  id          String          @id @default(uuid())
+  klinikId    String          @map("id_klinik")
+  namaKelas   String          @map("nama_kelas")
+  isActive    Boolean         @default(true) @map("is_active")
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  klinik      Klinik          @relation(fields: [klinikId], references: [id])
+  kategoriRuangan KategoriRuangan[]
+
+  @@map("kelas_ruangan")
+}
+
+model KategoriRuangan {
+  id              String      @id @default(uuid())
+  klinikId        String      @map("id_klinik")
+  kelasRuanganId  String      @map("id_kelas_ruangan")
+  jenisKelamin    String?     @map("jenis_kelamin")
+  usia            String?    
+  penyakit        String?    
+  namaRuangan     String      @map("nama_ruangan")
+  hargaRuangan    String      @map("harga_ruangan")
+  fasilitasRuangan String?    @map("fasilitas_ruangan")
+  isActive        Boolean     @default(true) @map("is_active")
+  createdAt       DateTime    @default(now()) @map("created_at")
+  updatedAt       DateTime    @updatedAt @map("updated_at")
+
+  klinik          Klinik      @relation(fields: [klinikId], references: [id])
+  kelasRuangan    KelasRuangan @relation(fields: [kelasRuanganId], references: [id])
+
+  @@map("kategori_ruangan")
 }
