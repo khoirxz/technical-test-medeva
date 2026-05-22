@@ -1,9 +1,9 @@
-import { Link, Outlet } from '@tanstack/react-router'
-import { useAuthStore } from '../stores/authStore'
+import { Link, Outlet } from "@tanstack/react-router";
+import { useAuthStore } from "../stores/authStore";
 
 export function RootLayout() {
-  const user = useAuthStore((state) => state.user)
-  const clearAuth = useAuthStore((state) => state.clearAuth)
+  const user = useAuthStore((state) => state.user);
+  const clearAuth = useAuthStore((state) => state.clearAuth);
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
@@ -15,7 +15,11 @@ export function RootLayout() {
           <div className="flex items-center gap-3 text-sm">
             {user ? <span>{user.namaLengkap}</span> : null}
             {user ? (
-              <button className="rounded-md border border-gray-300 px-3 py-2" onClick={clearAuth} type="button">
+              <button
+                className="rounded-md border border-gray-300 px-3 py-2"
+                onClick={clearAuth}
+                type="button"
+              >
                 Keluar
               </button>
             ) : (
@@ -26,5 +30,5 @@ export function RootLayout() {
       </header>
       <Outlet />
     </div>
-  )
+  );
 }
