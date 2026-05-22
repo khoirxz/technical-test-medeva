@@ -1,7 +1,7 @@
-import type { KategoriRuangan } from '../services/roomService'
+import type { IKategoriRuanganListItem } from '@medeva/shared'
 
 interface RoomCardProps {
-  room: KategoriRuangan
+  room: IKategoriRuanganListItem
   canManage: boolean
 }
 
