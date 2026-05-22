@@ -328,7 +328,7 @@ export function KelasRuanganPage() {
               />
             </div>
           ) : (
-            <div className="bg-white p-6 rounded-md shadow flex flex-col items-center justify-center min-h-[200px]">
+            <div className="bg-white p-6 rounded-md shadow flex flex-col items-center justify-center min-h-50">
               <p className="text-gray-500 text-sm">
                 Pilih kelas untuk diedit atau tekan tombol Tambah untuk
                 menambahkan kelas baru.
