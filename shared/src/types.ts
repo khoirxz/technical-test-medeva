@@ -46,8 +46,32 @@ export interface IKategoriRuangan {
 
 export interface IJwtPayload {
   userId: string;
+  klinikId: string;
   namaLengkap: string;
   isAdmin: boolean;
+}
+
+export interface IAuthUser {
+  id: string;
+  klinikId: string;
+  namaLengkap: string;
+  email: string;
+  isAdmin: boolean;
+}
+
+export interface ILoginPayload {
+  klinikId: string;
+  email: string;
+  password: string;
+}
+
+export interface ILoginResponse {
+  token: string;
+  user: IAuthUser;
+}
+
+export interface IApiErrorResponse {
+  message: string;
 }
 
 export interface IPaginationQuery {
@@ -63,3 +87,23 @@ export interface IPaginatedResponse<T> {
   perPage: number;
   totalPages: number;
 }
+
+export interface IKategoriRuanganListItem {
+  id: string;
+  namaRuangan: string;
+  hargaRuangan: string;
+  jenisKelamin: string | null;
+  usia: string | null;
+  penyakit: string | null;
+  fasilitasRuangan: string | null;
+  isActive: boolean;
+  kelasRuangan: {
+    namaKelas: string;
+  };
+}
+
+export type IKategoriRuanganListParams = Required<
+  Pick<IPaginationQuery, "page" | "perPage" | "search">
+>;
+
+export type IKategoriRuanganListResponse = IPaginatedResponse<IKategoriRuanganListItem>;
