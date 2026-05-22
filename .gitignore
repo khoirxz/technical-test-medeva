@@ -7,4 +7,9 @@ coverage/
 !.env.example
 npm-debug.log*
 .DS_Store
+
+# AI tooling artifacts
 .agents
+.agent
+.omo/
+skills-lock.json
