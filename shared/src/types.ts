@@ -107,3 +107,47 @@ export type IKategoriRuanganListParams = Required<
 >;
 
 export type IKategoriRuanganListResponse = IPaginatedResponse<IKategoriRuanganListItem>;
+
+export interface IKategoriRuanganCreatePayload {
+  kelasRuanganId: string;
+  namaRuangan: string;
+  hargaRuangan: string;
+  jenisKelamin?: string | null;
+  usia?: string | null;
+  penyakit?: string | null;
+  fasilitasRuangan?: string | null;
+  isActive?: boolean;
+}
+
+export interface IKategoriRuanganUpdatePayload {
+  kelasRuanganId?: string;
+  namaRuangan?: string;
+  hargaRuangan?: string;
+  jenisKelamin?: string | null;
+  usia?: string | null;
+  penyakit?: string | null;
+  fasilitasRuangan?: string | null;
+  isActive?: boolean;
+}
+
+export interface IKelasRuanganListItem {
+  id: string;
+  namaKelas: string;
+  isActive: boolean;
+}
+
+export type IKelasRuanganListParams = Required<
+  Pick<IPaginationQuery, "page" | "perPage" | "search">
+>;
+
+export type IKelasRuanganListResponse = IPaginatedResponse<IKelasRuanganListItem>;
+
+export interface IKelasRuanganCreatePayload {
+  namaKelas: string;
+  isActive?: boolean;
+}
+
+export interface IKelasRuanganUpdatePayload {
+  namaKelas?: string;
+  isActive?: boolean;
+}

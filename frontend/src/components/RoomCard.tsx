@@ -1,49 +1,54 @@
-import type { IKategoriRuanganListItem } from '@medeva/shared'
+import type { IKategoriRuanganListItem } from "@medeva/shared";
+import { ArrowRight } from "lucide-react";
 
 interface RoomCardProps {
-  room: IKategoriRuanganListItem
-  canManage: boolean
+  room: IKategoriRuanganListItem;
+  canManage: boolean;
+  number: number;
 }
 
-export function RoomCard({ room, canManage }: RoomCardProps) {
+export function RoomCard({ room, canManage, number }: RoomCardProps) {
   return (
-    <article className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-gray-900">{room.namaRuangan}</h2>
-          <p className="text-sm text-gray-500">{room.kelasRuangan?.namaKelas ?? 'Tanpa kelas'}</p>
+    <article className="grid grid-cols-[50px_1fr_60px] border-t border-gray-300">
+      <div className="text-sm text-gray-600 flex items-center justify-center border-r border-gray-300 h-full">
+        <span className="font-bold">{number}</span>
+      </div>
+      <div className="p-4">
+        <div className="flex items-start gap-3">
+          <span className="text-lg font-semibold text-gray-900">
+            {room.namaRuangan}
+          </span>
+          <span
+            className={`rounded-md px-3 py-1 text-xs font-semibold ${room.isActive ? "bg-green-800 text-white" : "bg-yellow-800 text-white"}`}
+          >
+            {room.isActive ? "Aktif" : "Nonaktif"}
+          </span>
         </div>
-        <span className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700">
-          {room.isActive ? 'Aktif' : 'Nonaktif'}
-        </span>
+        <div>
+          <p className="text-sm text-gray-500">
+            Kelas: {room.kelasRuangan?.namaKelas ?? "Tanpa kelas"}
+          </p>
+          <p className="text-sm text-gray-500">Harga: Rp {room.hargaRuangan}</p>
+          <p className="text-sm text-gray-500">
+            Jenis kelamin: {room.jenisKelamin ?? "-"}
+          </p>
+          <p className="text-sm text-gray-500">Usia: {room.usia ?? "-"}</p>
+          <p className="text-sm text-gray-500">
+            Penyakit: {room.penyakit ?? "-"}
+          </p>
+        </div>
       </div>
 
-      <dl className="mt-4 space-y-2 text-sm text-gray-700">
-        <div className="flex justify-between gap-4">
-          <dt>Harga</dt>
-          <dd className="font-medium">Rp {room.hargaRuangan}</dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt>Jenis kelamin</dt>
-          <dd>{room.jenisKelamin ?? '-'}</dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt>Usia</dt>
-          <dd>{room.usia ?? '-'}</dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt>Penyakit</dt>
-          <dd>{room.penyakit ?? '-'}</dd>
-        </div>
-      </dl>
-
       {canManage ? (
-        <div className="mt-4 flex gap-2">
-          <button className="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-700" type="button">
-            Edit
+        <div className="text-sm text-gray-600 flex items-center justify-center border-l border-gray-300 h-full p-3">
+          <button
+            className="rounded-full border border-gray-300 p-3 text-sm text-gray-700 shadow bg-sky-500"
+            type="button"
+          >
+            <ArrowRight className="size-4 text-white" />
           </button>
         </div>
       ) : null}
     </article>
-  )
+  );
 }

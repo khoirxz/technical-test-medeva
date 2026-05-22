@@ -31,12 +31,12 @@ Bangun aplikasi **Room Category Management** dengan:
 
 ### 2 · Database & Seed Data
 
-- [ ] Pilih database: SQLite (paling mudah)
-- [ ] Buat schema tabel: `users` (id, username, email, password, role, klinik_id)
-- [ ] Buat schema tabel: `kategori_ruangan` (id, nama, deskripsi, kelas_ruangan_id, dst.)
-- [ ] Buat tabel master: `klinik` dan `kelas_ruangan`
-- [ ] Buat seeders/fixtures untuk data awal (minimal 5–10 ruangan)
-- [ ] Seed 2 user: satu role `admin`, satu role `user`
+- [x] Pilih database: SQLite (paling mudah)
+- [x] Buat schema tabel: `users` (id, username, email, password, role, klinik_id)
+- [x] Buat schema tabel: `kategori_ruangan` (id, nama, deskripsi, kelas_ruangan_id, dst.)
+- [x] Buat tabel master: `klinik` dan `kelas_ruangan`
+- [x] Buat seeders/fixtures untuk data awal (minimal 5–10 ruangan)
+- [x] Seed 2 user: satu role `admin`, satu role `user`
 
 ---
 
@@ -44,11 +44,11 @@ Bangun aplikasi **Room Category Management** dengan:
 
 - [x] `POST /auth/login` → validasi kredensial, return JWT access token
 - [x] Middleware `verifyToken`: decode JWT, attach user ke `req`
-- [ ] Middleware `checkRole(role)`: tolak jika role tidak cocok
+- [x] Middleware `checkRole(role)`: tolak jika role tidak cocok
 - [x] `GET /kategori-ruangan` → bisa diakses admin & user (dengan pagination + search)
-- [ ] `GET /kategori-ruangan/:id` → hanya user & admin
-- [ ] `POST /kategori-ruangan` → hanya admin
-- [ ] `PUT /kategori-ruangan/:id` → hanya admin
+- [x] `GET /kategori-ruangan/:id` → hanya user & admin
+- [x] `POST /kategori-ruangan` → hanya admin
+- [x] `PUT /kategori-ruangan/:id` → hanya admin
 - [x] Global error handling middleware di Express
 
 ---

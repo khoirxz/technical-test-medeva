@@ -7,17 +7,25 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 import { cn } from "@/lib/utils";
-import { Home, Building } from "lucide-react";
+import { Home, Building, Settings, BedDouble } from "lucide-react";
 
 const navItems = [
   { label: "Beranda", path: "/", icon: Home },
-  { label: "Rawat Inap", path: "/rawat-inap", icon: Building },
 ] as const;
 
 export function AppSidebar() {
   const location = useLocation();
+
+  const isRawatInapActive =
+    location.pathname === "/kategori-ruangan" ||
+    location.pathname === "/kelas-ruangan";
 
   return (
     <Sidebar>
@@ -44,6 +52,46 @@ export function AppSidebar() {
                 </CustomSidebarButton>
               </SidebarMenuItem>
             ))}
+
+            <SidebarMenuItem>
+              <Popover>
+                <PopoverTrigger>
+                  <CustomSidebarButton
+                    className={isRawatInapActive ? "bg-gray-200" : undefined}
+                  >
+                    {isRawatInapActive && (
+                      <div className="absolute h-full w-1 bg-sky-500 left-0 top-0" />
+                    )}
+                    <div className="flex items-center gap-2 flex-col h-20 w-25 justify-center p-2">
+                      <Building className="w-full h-full size-6!" />
+                      Rawat Inap
+                    </div>
+                  </CustomSidebarButton>
+                </PopoverTrigger>
+                <PopoverContent side="right" align="start" className="w-56 p-1">
+                  <Link
+                    to="/kategori-ruangan"
+                    className={cn(
+                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted",
+                      location.pathname === "/kategori-ruangan" && "bg-muted font-medium",
+                    )}
+                  >
+                    <BedDouble className="size-4" />
+                    Pengaturan Ruangan
+                  </Link>
+                  <Link
+                    to="/kelas-ruangan"
+                    className={cn(
+                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted",
+                      location.pathname === "/kelas-ruangan" && "bg-muted font-medium",
+                    )}
+                  >
+                    <Settings className="size-4" />
+                    Pengaturan Kelas
+                  </Link>
+                </PopoverContent>
+              </Popover>
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>

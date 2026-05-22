@@ -3,6 +3,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { AppLayout } from './layouts/AppLayout'
 import { RootLayout } from './layouts/RootLayout'
 import { HomePage } from './pages/HomePage'
+import { KelasRuanganPage } from './pages/KelasRuanganPage'
 import { LoginPage } from './pages/LoginPage'
 import { RoomsPage } from './pages/RoomsPage'
 
@@ -30,9 +31,9 @@ const loginRoute = createRoute({
   component: LoginPage,
 })
 
-const rawatInapRoute = createRoute({
+const kategoriRuanganRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
-  path: '/rawat-inap',
+  path: '/kategori-ruangan',
   component: () => (
     <ProtectedRoute>
       <RoomsPage />
@@ -40,8 +41,18 @@ const rawatInapRoute = createRoute({
   ),
 })
 
+const kelasRuanganRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/kelas-ruangan',
+  component: () => (
+    <ProtectedRoute>
+      <KelasRuanganPage />
+    </ProtectedRoute>
+  ),
+})
+
 const routeTree = rootRoute.addChildren([
-  appLayoutRoute.addChildren([indexRoute, rawatInapRoute]),
+  appLayoutRoute.addChildren([indexRoute, kategoriRuanganRoute, kelasRuanganRoute]),
   loginRoute,
 ])
 

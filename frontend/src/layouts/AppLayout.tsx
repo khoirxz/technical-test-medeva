@@ -14,7 +14,7 @@ export function AppLayout() {
           <div className="flex flex-1">
             <AppSidebar />
             <SidebarInset>
-              <div className="min-h-screen bg-gray-50 text-gray-900 w-full">
+              <div className="min-h-screen bg-[#f8f8f8] text-gray-900 w-full">
                 <Outlet />
               </div>
             </SidebarInset>

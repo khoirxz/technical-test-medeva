@@ -1,5 +1,12 @@
 import type { Request, Response } from "express";
-import type { IApiErrorResponse, IKategoriRuanganListResponse } from "@medeva/shared";
+import * as yup from "yup";
+import type {
+  IApiErrorResponse,
+  IKategoriRuanganCreatePayload,
+  IKategoriRuanganListItem,
+  IKategoriRuanganListResponse,
+  IKategoriRuanganUpdatePayload,
+} from "@medeva/shared";
 import prisma from "../database/prisma";
 
 const DEFAULT_PAGE = 1;
@@ -15,6 +22,33 @@ function parsePositiveInteger(value: unknown, fallback: number) {
 
   return parsed;
 }
+
+function getParamId(req: Request): string {
+  const id = req.params.id;
+  return Array.isArray(id) ? id[0] : id;
+}
+
+const createKategoriRuanganSchema = yup.object({
+  kelasRuanganId: yup.string().required("Kelas ruangan wajib diisi"),
+  namaRuangan: yup.string().required("Nama ruangan wajib diisi"),
+  hargaRuangan: yup.string().required("Harga ruangan wajib diisi"),
+  jenisKelamin: yup.string().nullable().default(null),
+  usia: yup.string().nullable().default(null),
+  penyakit: yup.string().nullable().default(null),
+  fasilitasRuangan: yup.string().nullable().default(null),
+  isActive: yup.boolean().default(true),
+});
+
+const updateKategoriRuanganSchema = yup.object({
+  kelasRuanganId: yup.string().optional(),
+  namaRuangan: yup.string().optional(),
+  hargaRuangan: yup.string().optional(),
+  jenisKelamin: yup.string().nullable().optional(),
+  usia: yup.string().nullable().optional(),
+  penyakit: yup.string().nullable().optional(),
+  fasilitasRuangan: yup.string().nullable().optional(),
+  isActive: yup.boolean().optional(),
+});
 
 export const getKategoriRuangan = async (
   req: Request,
@@ -72,4 +106,186 @@ export const getKategoriRuangan = async (
     perPage,
     totalPages: Math.ceil(total / perPage),
   });
+};
+
+export const getKategoriRuanganById = async (
+  req: Request,
+  res: Response<IKategoriRuanganListItem | IApiErrorResponse>,
+) => {
+  if (!req.user) {
+    res.status(401).json({ message: "Token tidak valid" });
+    return;
+  }
+
+  const id = getParamId(req);
+
+  const kategoriRuangan = await prisma.kategoriRuangan.findFirst({
+    where: {
+      id,
+      klinikId: req.user.klinikId,
+    },
+    include: {
+      kelasRuangan: {
+        select: { namaKelas: true },
+      },
+    },
+  });
+
+  if (!kategoriRuangan) {
+    res.status(404).json({ message: "Kategori ruangan tidak ditemukan" });
+    return;
+  }
+
+  const item: IKategoriRuanganListItem = {
+    id: kategoriRuangan.id,
+    namaRuangan: kategoriRuangan.namaRuangan,
+    hargaRuangan: kategoriRuangan.hargaRuangan,
+    jenisKelamin: kategoriRuangan.jenisKelamin,
+    usia: kategoriRuangan.usia,
+    penyakit: kategoriRuangan.penyakit,
+    fasilitasRuangan: kategoriRuangan.fasilitasRuangan,
+    isActive: kategoriRuangan.isActive,
+    kelasRuangan: { namaKelas: kategoriRuangan.kelasRuangan.namaKelas },
+  };
+
+  res.json(item);
+};
+
+export const createKategoriRuangan = async (
+  req: Request,
+  res: Response<IKategoriRuanganListItem | IApiErrorResponse>,
+) => {
+  if (!req.user) {
+    res.status(401).json({ message: "Token tidak valid" });
+    return;
+  }
+
+  const payload: IKategoriRuanganCreatePayload =
+    await createKategoriRuanganSchema.validate(req.body, {
+      abortEarly: false,
+      stripUnknown: true,
+    });
+
+  const kelasRuangan = await prisma.kelasRuangan.findFirst({
+    where: {
+      id: payload.kelasRuanganId,
+      klinikId: req.user.klinikId,
+    },
+  });
+
+  if (!kelasRuangan) {
+    res.status(400).json({ message: "Kelas ruangan tidak ditemukan" });
+    return;
+  }
+
+  const kategoriRuangan = await prisma.kategoriRuangan.create({
+    data: {
+      klinikId: req.user.klinikId,
+      kelasRuanganId: payload.kelasRuanganId,
+      namaRuangan: payload.namaRuangan,
+      hargaRuangan: payload.hargaRuangan,
+      jenisKelamin: payload.jenisKelamin ?? null,
+      usia: payload.usia ?? null,
+      penyakit: payload.penyakit ?? null,
+      fasilitasRuangan: payload.fasilitasRuangan ?? null,
+      isActive: payload.isActive ?? true,
+    },
+    include: {
+      kelasRuangan: {
+        select: { namaKelas: true },
+      },
+    },
+  });
+
+  const item: IKategoriRuanganListItem = {
+    id: kategoriRuangan.id,
+    namaRuangan: kategoriRuangan.namaRuangan,
+    hargaRuangan: kategoriRuangan.hargaRuangan,
+    jenisKelamin: kategoriRuangan.jenisKelamin,
+    usia: kategoriRuangan.usia,
+    penyakit: kategoriRuangan.penyakit,
+    fasilitasRuangan: kategoriRuangan.fasilitasRuangan,
+    isActive: kategoriRuangan.isActive,
+    kelasRuangan: { namaKelas: kategoriRuangan.kelasRuangan.namaKelas },
+  };
+
+  res.status(201).json(item);
+};
+
+export const updateKategoriRuangan = async (
+  req: Request,
+  res: Response<IKategoriRuanganListItem | IApiErrorResponse>,
+) => {
+  if (!req.user) {
+    res.status(401).json({ message: "Token tidak valid" });
+    return;
+  }
+
+  const id = getParamId(req);
+
+  const payload: IKategoriRuanganUpdatePayload =
+    await updateKategoriRuanganSchema.validate(req.body, {
+      abortEarly: false,
+      stripUnknown: true,
+    });
+
+  const existing = await prisma.kategoriRuangan.findFirst({
+    where: {
+      id,
+      klinikId: req.user.klinikId,
+    },
+  });
+
+  if (!existing) {
+    res.status(404).json({ message: "Kategori ruangan tidak ditemukan" });
+    return;
+  }
+
+  if (payload.kelasRuanganId) {
+    const kelasRuangan = await prisma.kelasRuangan.findFirst({
+      where: {
+        id: payload.kelasRuanganId,
+        klinikId: req.user.klinikId,
+      },
+    });
+
+    if (!kelasRuangan) {
+      res.status(400).json({ message: "Kelas ruangan tidak ditemukan" });
+      return;
+    }
+  }
+
+  const updateData: Record<string, unknown> = {};
+  if (payload.kelasRuanganId !== undefined) updateData.kelasRuanganId = payload.kelasRuanganId;
+  if (payload.namaRuangan !== undefined) updateData.namaRuangan = payload.namaRuangan;
+  if (payload.hargaRuangan !== undefined) updateData.hargaRuangan = payload.hargaRuangan;
+  if (payload.jenisKelamin !== undefined) updateData.jenisKelamin = payload.jenisKelamin;
+  if (payload.usia !== undefined) updateData.usia = payload.usia;
+  if (payload.penyakit !== undefined) updateData.penyakit = payload.penyakit;
+  if (payload.fasilitasRuangan !== undefined) updateData.fasilitasRuangan = payload.fasilitasRuangan;
+  if (payload.isActive !== undefined) updateData.isActive = payload.isActive;
+
+  const kategoriRuangan = await prisma.kategoriRuangan.update({
+    where: { id },
+    data: updateData,
+    include: {
+      kelasRuangan: {
+        select: { namaKelas: true },
+      },
+    },
+  });
+
+  const item: IKategoriRuanganListItem = {
+    id: kategoriRuangan.id,
+    namaRuangan: kategoriRuangan.namaRuangan,
+    hargaRuangan: kategoriRuangan.hargaRuangan,
+    jenisKelamin: kategoriRuangan.jenisKelamin,
+    usia: kategoriRuangan.usia,
+    penyakit: kategoriRuangan.penyakit,
+    fasilitasRuangan: kategoriRuangan.fasilitasRuangan,
+    isActive: kategoriRuangan.isActive,
+    kelasRuangan: { namaKelas: kategoriRuangan.kelasRuangan.namaKelas },
+  };
+
+  res.json(item);
 };

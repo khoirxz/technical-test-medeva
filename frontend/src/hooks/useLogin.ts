@@ -12,7 +12,7 @@ export function useLogin() {
     mutationFn: (payload: ILoginPayload) => login(payload),
     onSuccess: (response) => {
       setAuth(response.token, response.user);
-      void navigate({ to: "/rawat-inap" });
+      void navigate({ to: "/kategori-ruangan" });
     },
   });
 

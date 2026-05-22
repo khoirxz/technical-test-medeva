@@ -1,5 +1,11 @@
 import { fetchJson } from './http'
-import type { IKategoriRuanganListParams, IKategoriRuanganListResponse } from '@medeva/shared'
+import type {
+  IKategoriRuanganListParams,
+  IKategoriRuanganListResponse,
+  IKategoriRuanganListItem,
+  IKategoriRuanganCreatePayload,
+  IKategoriRuanganUpdatePayload,
+} from '@medeva/shared'
 
 export function getKategoriRuangan(params: IKategoriRuanganListParams) {
   const searchParams = new URLSearchParams({
@@ -12,4 +18,22 @@ export function getKategoriRuangan(params: IKategoriRuanganListParams) {
   }
 
   return fetchJson<IKategoriRuanganListResponse>(`/kategori-ruangan?${searchParams.toString()}`)
+}
+
+export function getKategoriRuanganById(id: string) {
+  return fetchJson<IKategoriRuanganListItem>(`/kategori-ruangan/${id}`)
+}
+
+export function createKategoriRuangan(payload: IKategoriRuanganCreatePayload) {
+  return fetchJson<IKategoriRuanganListItem>('/kategori-ruangan', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function updateKategoriRuangan(id: string, payload: IKategoriRuanganUpdatePayload) {
+  return fetchJson<IKategoriRuanganListItem>(`/kategori-ruangan/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
 }
