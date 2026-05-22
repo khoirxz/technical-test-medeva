@@ -105,6 +105,7 @@ export const getKategoriRuangan = async (
       orderBy: {
         namaRuangan: "asc",
       },
+      // Hitung berapa banyak data yang harus dilewati berdasarkan halaman saat ini dan ukuran halaman
       skip: (page - 1) * perPage,
       take: perPage,
     }),

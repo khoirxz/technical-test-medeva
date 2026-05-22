@@ -77,7 +77,7 @@ Bangun aplikasi **Room Category Management** dengan:
 - [x] Form Tambah/Edit Kelas Ruangan (admin only) — panel form dengan `KelasForm` sub-component + `key` re-mount
 - [x] Sidebar navigasi dengan Popover: "Rawat Inap" → Pengaturan Ruangan / Pengaturan Kelas
 - [x] Toggle status Aktif/Nonaktif dari form panel (admin only)
-- [ ] Sembunyikan tombol aksi dengan overflow menu di mobile
+- [x] Sembunyikan tombol aksi dengan overflow menu di mobile
 
 ---
 
@@ -105,11 +105,11 @@ Bangun aplikasi **Room Category Management** dengan:
 
 ### 7 · Dokumentasi & README
 
-- [ ] README: cara install (`npm install` from root)
-- [ ] README: cara run dev (`npm run dev`)
-- [ ] README: daftar environment variables (`.env.example`)
-- [ ] README: daftar endpoint API lengkap dengan method & auth
-- [ ] Dokumen arsitektur 1–2 halaman: struktur folder, flow RBAC, trade-offs
+- [x] README: cara install (`npm install` from root)
+- [x] README: cara run dev (`npm run dev`)
+- [x] README: daftar environment variables (`.env.example`)
+- [x] README: daftar endpoint API lengkap dengan method & auth
+- [x] Dokumen arsitektur 1–2 halaman: struktur folder, flow RBAC, trade-offs
 
 ---
 
